@@ -1,0 +1,106 @@
+/*
+ * UPLIFT design tokens — values extracted from the Figma file `neurodivergent`
+ * (Final Frames, variables on Mentee Home 464:688, Partner Home 591:41065 and the
+ * Auth v2 components 292:1247 / 292:1270). Names mirror the Figma variable names.
+ */
+:root {
+  /* Brand */
+  --brand-forest: #244b50;
+  --brand-lime: #a8cf45;
+  --brand-blue: #1598cc;
+  --brand-blue-tint: rgba(21, 152, 204, 0.18);
+  --brand-blue-ink: #0b6a94;
+
+  /* Accents */
+  --accent-powder: #83b7e8;
+  --accent-mustard: #f4d95c;
+  --accent-pink: #ea79ac;
+  --accent-sage: #a9c5b0;
+  --accent-sage-tint: rgba(169, 197, 176, 0.3);
+
+  /* Surfaces */
+  --surface-cream: #f7f5ee;
+  --surface-white: #ffffff;
+  --surface-sage-soft: #e5ede6;
+  --action-tertiary: #e3ece5;
+
+  /* Text */
+  --text-charcoal: #263238;
+  --text-muted: #5b6b70;
+  --text-on-dark: #ffffff;
+
+  /* Borders */
+  --border-default: #d9d6cb;
+  --border-strong: #7c8589;
+
+  /* Status */
+  --status-warning: #8a6a00;
+  --status-warning-bg: #fbf5dc;
+  --status-info-bg: #e1f0f8;
+  --status-success-bg: #f0f7f3;
+  --status-neutral-bg: #eceae2;
+  --status-error: #a3262f;
+  --status-error-bg: #fbe9ea;
+
+  /* Auth (dark panel) */
+  --auth-panel: #17353a;
+  --auth-border: #9bc4c0;
+  --auth-placeholder: #cfe3e1;
+  --auth-subtle: #d5e6e4;
+  --auth-tag-bg: #cde6f5;
+  --auth-tag-text: #0f3d55;
+  --auth-error: #ffb4b9;
+
+  /* Spacing */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+
+  /* Radii */
+  --radius-input: 10px;
+  --radius-button: 12px;
+  --radius-card: 16px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-full: 999px;
+
+  /* Elevation */
+  --shadow-fab: 0 4px 6px rgba(0, 0, 0, 0.18);
+  --shadow-modal: 0 12px 32px rgba(23, 53, 58, 0.24);
+
+  /* Type */
+  --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --text-scale: 1;
+
+  /* Layout */
+  --sidebar-width: 240px;
+  --topbar-height: 72px;
+  --content-max: 1200px;
+}
+
+/* User-controlled accessibility preferences (Settings → Accessibility). */
+:root[data-text-size='large'] { --text-scale: 1.125; }
+:root[data-text-size='larger'] { --text-scale: 1.25; }
+:root[data-line-spacing='relaxed'] body { line-height: 1.75; }
+:root[data-underline-links='true'] a { text-decoration: underline !important; }
+:root[data-reduce-motion='true'] *,
+:root[data-reduce-motion='true'] *::before,
+:root[data-reduce-motion='true'] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
