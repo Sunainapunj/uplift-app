@@ -64,3 +64,6 @@ a { color: var(--brand-forest); }
 .muted { color: var(--text-muted); }
 .forest { color: var(--brand-forest); }
 .lead { max-width: 760px; color: var(--text-muted); }
+
+/* Page headings receive focus on navigation for screen readers; they are not controls, so no ring. */
+[data-page-heading]:focus, [data-page-heading]:focus-visible { outline: none; box-shadow: none; }
