@@ -1,5 +1,6 @@
 // Shared entry and authentication — Figma section "03 — Authentication Screens" (D1–D15 desktop,
 // A1–A15 mobile) and "07 — Entry E1–E7". Demo access is an addition requested for the jury.
+import { asset } from '../../components/asset';
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Icon } from '../../components/Icon';
@@ -19,15 +20,15 @@ function AuthLayout({ children, art = 'people' }: { children: ReactNode; art?: '
       <div className="auth-art" aria-hidden="true">
         <div className="art">
           <div className="shape" />
-          <img src={art === 'desk' ? '/figma/illus-desk.png' : '/figma/auth-illus-two-people.png'} alt="" />
+          <img src={asset(art === 'desk' ? '/figma/illus-desk.png' : '/figma/auth-illus-two-people.png')} alt="" />
         </div>
-        <div className="brand"><img src="/figma/uplift-logo.png" alt="" /><span>UPLIFT</span></div>
+        <div className="brand"><img src={asset('/figma/uplift-logo.png')} alt="" /><span>UPLIFT</span></div>
         <p className="tagline">Find your path. Grow your way.</p>
       </div>
       <main className="auth-form on-dark">
         <div className="auth-col">
           <div className="auth-mobile-head">
-            <div className="brand"><img src="/figma/uplift-logo.png" alt="" style={{ width: 44, height: 44 }} /><span style={{ fontFamily: 'var(--font-heading)', fontWeight: 600, fontSize: '1.375rem' }}>UPLIFT</span></div>
+            <div className="brand"><img src={asset('/figma/uplift-logo.png')} alt="" style={{ width: 44, height: 44 }} /><span style={{ fontFamily: 'var(--font-heading)', fontWeight: 600, fontSize: '1.375rem' }}>UPLIFT</span></div>
           </div>
           {children}
         </div>

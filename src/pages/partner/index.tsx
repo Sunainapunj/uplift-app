@@ -2,6 +2,7 @@
 // Create/edit 591:42881, Opportunity details 591:43141, Applicants 591:43395, Applicant details 591:43665,
 // Status update 591:43996, Status updated 591:44261, Applicants empty 591:44544.
 // Candidate data is only read through toPartnerView / toPartnerApplicationView (src/data/privacy.ts).
+import { asset } from '../../components/asset';
 import { useMemo, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Icon, type IconName } from '../../components/Icon';
@@ -53,7 +54,7 @@ export function Home() {
             <Link className="btn btn-tertiary" to="/partner/opportunities/new">Create an opportunity</Link>
           </div>
         </div>
-        <img src="/figma/illus-open-door.png" alt="" style={{ width: 300, height: 225, objectFit: 'cover', borderRadius: 16, background: 'white' }} />
+        <img src={asset('/figma/illus-open-door.png')} alt="" style={{ width: 300, height: 225, objectFit: 'cover', borderRadius: 16, background: 'white' }} />
       </section>
       <div className="tiles">
         {tiles.map(([n, l, bg, icon, to]) => (
@@ -112,7 +113,7 @@ export function Opportunities() {
     <>
       <PageHead title="Opportunities" lead="Create roles and track interest. Sample data." />
       <section className="row" style={{ background: 'var(--accent-powder)', borderRadius: 16, padding: 20, gap: 24, flexWrap: 'wrap' }} aria-labelledby="cr">
-        <img src="/figma/illus-team-meeting.png" alt="" style={{ width: 200, borderRadius: 12, background: 'white' }} />
+        <img src={asset('/figma/illus-team-meeting.png')} alt="" style={{ width: 200, borderRadius: 12, background: 'white' }} />
         <div className="stack"><h2 id="cr" className="t-h4" style={{ fontSize: '1.375rem' }}>Clear roles help the right people apply</h2><p className="t-support">Describe the role in plain language and say what support you offer.</p><Link className="btn btn-primary" style={{ alignSelf: 'flex-start' }} to="/partner/opportunities/new">Create an opportunity</Link></div>
       </section>
       <div className="chip-row" role="group" aria-label="Filter opportunities">
@@ -190,7 +191,7 @@ export function EditOpportunity() {
             {f.summary && <p className="t-support">{f.summary}</p>}
             {f.supports.trim() && <ul className="bullets">{f.supports.split('\n').filter((x) => x.trim()).map((s) => <li key={s}>{s}</li>)}</ul>}
           </section>
-          <img src="/figma/illus-telescope.png" alt="" style={{ borderRadius: 16, background: 'white', border: '1px solid var(--border-default)' }} />
+          <img src={asset('/figma/illus-telescope.png')} alt="" style={{ borderRadius: 16, background: 'white', border: '1px solid var(--border-default)' }} />
         </div>
       </form>
     </>

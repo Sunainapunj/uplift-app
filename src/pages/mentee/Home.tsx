@@ -1,4 +1,5 @@
 // Mentee Home — Desktop 464:688, Mobile 465:904. Profile — PR1 136:1041.
+import { asset } from '../../components/asset';
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Icon } from '../../components/Icon';
@@ -42,7 +43,7 @@ export function Home() {
               <span>You have {primary ? 'a primary mentor' : 'no mentor yet'}, {d.sessions.filter((s) => s.menteeId === 'alex' && s.status === 'upcoming').length} session{d.sessions.filter((s) => s.menteeId === 'alex' && s.status === 'upcoming').length === 1 ? '' : 's'} coming up, {d.activities.filter((a) => !a.paused).length} learning activities in progress and {d.saved.length} saved opportunit{d.saved.length === 1 ? 'y' : 'ies'}.</span>
             </div>
           </div>
-          <div className="hero-art"><img src="/figma/illus-desk.png" alt="" style={{ mixBlendMode: 'multiply' }} /></div>
+          <div className="hero-art"><img src={asset('/figma/illus-desk.png')} alt="" style={{ mixBlendMode: 'multiply' }} /></div>
         </div>
       </section>
 

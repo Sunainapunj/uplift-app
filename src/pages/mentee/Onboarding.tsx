@@ -1,4 +1,5 @@
 // Phase 3 — Onboarding (Figma page 05a, frames O1–O9 desktop 133:255 … 133:778).
+import { asset } from '../../components/asset';
 import { useEffect, useId, useState, type ReactNode } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { Icon } from '../../components/Icon';
@@ -220,7 +221,7 @@ function Welcome() {
   const m = useDB((d) => d.mentee);
   return (
     <Frame side={{ title: 'You are all set', text: 'Your portal is ready. Explore at your own pace.' }}>
-      <div style={{ borderRadius: 16, background: 'var(--surface-sage-soft)', padding: 12 }}><img src="/figma/illus-desk.png" alt="" style={{ maxHeight: 240, margin: '0 auto', mixBlendMode: 'multiply' }} /></div>
+      <div style={{ borderRadius: 16, background: 'var(--surface-sage-soft)', padding: 12 }}><img src={asset('/figma/illus-desk.png')} alt="" style={{ maxHeight: 240, margin: '0 auto', mixBlendMode: 'multiply' }} /></div>
       <h1 tabIndex={-1} data-page-heading>Welcome to your portal{m.name ? `, ${m.name}` : ''}</h1>
       <p className="muted">You can change anything you added from your profile. Suggestions will explain why you see them.</p>
       <Link className="btn btn-primary btn-block" to="/mentee">Go to my home</Link>

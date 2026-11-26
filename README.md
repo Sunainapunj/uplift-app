@@ -13,7 +13,7 @@ labelled "(sample)". Every action is stored only in the visitor's browser.
 
 ## For the jury
 
-1. Open the application URL.
+1. Open the application: **https://sunainapunj.github.io/uplift-app/**
 2. Under **Jury demo access**, choose **Continue as Mentee**, **Continue as Mentor** or **Continue as Industry Partner**.
 3. To switch role: account menu (top right) → **Switch demo role**.
 4. To start over: **Reset demo data** in the yellow strip at the top of every page.
@@ -68,14 +68,19 @@ npm run preview
 
 `npm run build` writes static files to `dist/`. `npm run preview` serves that build locally.
 
-## Deploy (Vercel + GitHub)
+## Deploy (GitHub Pages)
 
-Nothing has been published or deployed yet. When you are ready:
+The app is hosted on GitHub Pages from this repository. `.github/workflows/deploy-pages.yml` runs on every push to
+`main`: it installs dependencies, runs lint and tests, builds with `BASE_PATH=/<repository-name>/`, copies
+`index.html` to `404.html` (so direct links and refreshes on nested routes work), and publishes `dist/`.
 
-1. Create a **new, separate** GitHub repository for this folder and push it.
-2. In Vercel: **Add New → Project → Import** that repository. Framework preset: **Vite**. Build command: `npm run build`. Output directory: `dist`.
-3. `vercel.json` rewrites every non-asset path to `index.html`, so direct links and refreshes on nested routes work.
-4. Optionally add a custom subdomain (for example `app.<your-domain>`), separate from the website domain.
+One-time set-up, already done for the jury repository: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+To build locally for the Pages path:
+
+```bash
+BASE_PATH=/uplift-app/ npm run build
+```
 
 No environment variables, API keys or paid services are required.
 

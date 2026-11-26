@@ -1,3 +1,4 @@
+import { asset } from './asset';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Icon, type IconName } from './Icon';
@@ -83,7 +84,7 @@ export function AppShell({ role }: { role: Role }) {
       <aside className="sidebar on-dark" aria-label="Primary">
         <div className="sidebar-panel">
           <Link to={`/${role}`} className="brand" aria-label="UPLIFT home">
-            <img src="/figma/uplift-logo.png" alt="" /><span>UPLIFT</span>
+            <img src={asset('/figma/uplift-logo.png')} alt="" /><span>UPLIFT</span>
           </Link>
           <div className="profile-card">
             <div className="who"><Avatar text={p.initial} /><div><div className="name">{p.name}</div><div className="sub">{p.sub}</div></div></div>
@@ -109,7 +110,7 @@ export function AppShell({ role }: { role: Role }) {
           <button type="button" onClick={() => setConfirmReset(true)}>Reset demo data</button>
         </div>
         <header className="topbar">
-          <Link to={`/${role}`} className="brand mobile-brand" aria-label="UPLIFT home"><img src="/figma/uplift-logo.png" alt="" style={{ width: 32, height: 32 }} /><span>UPLIFT</span></Link>
+          <Link to={`/${role}`} className="brand mobile-brand" aria-label="UPLIFT home"><img src={asset('/figma/uplift-logo.png')} alt="" style={{ width: 32, height: 32 }} /><span>UPLIFT</span></Link>
           <p className="t-topbar" aria-hidden="true">{topTitle}</p>
           <div className="topbar-actions" ref={menuRef}>
             <button type="button" className="btn-icon" aria-label={`Notifications${unread ? `, ${unread} unread` : ''}`} aria-expanded={menu === 'notif'} aria-haspopup="true" onClick={() => setMenu(menu === 'notif' ? 'none' : 'notif')} style={{ position: 'relative' }}>

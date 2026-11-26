@@ -1,6 +1,6 @@
 # QA and accessibility report
 
-Date: 26 November 2026 · Build: local (`npm run build`) · Not yet deployed.
+Date: 26 November 2026 · Build: local (`npm run build`) · Deployed with GitHub Pages (see README).
 
 ## How it was tested
 
